@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quizzes | SmartLearn</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>SmartLearn</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('learning_materials') }}">Learning Materials</a>
+            <a href="{{ url_for('quizzes') }}" class="active">Quizzes</a>
+            <a href="#">My Progress</a>
+            <a href="#">Performance Analysis</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Quizzes 📝</h1>
+                <p>Test your knowledge and improve your skills.</p>
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <h2>Ready to Challenge Yourself?</h2>
+            <p>Select a subject below to start your quiz.</p>
+        </section>
+
+        <h2 class="section-title">Choose Your Subject</h2>
+
+        <div class="activity-grid">
+
+            {% for subject in subjects %}
+
+            <a href="{{ url_for('start_quiz', subject=subject) }}"
+               class="activity-card"
+               style="text-decoration:none; color:inherit;">
+
+                <div class="card-icon">📝</div>
+
+                <h3>{{ subject }}</h3>
+
+                <p>Practice MCQs and test your understanding.</p>
+
+                <span class="read-notes">Start Quiz →</span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

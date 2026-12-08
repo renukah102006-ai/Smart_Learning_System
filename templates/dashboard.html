@@ -1,0 +1,118 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard | Smart Learning System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>SmartLearn</h2>
+
+            <nav>
+                <a href="{{ url_for('dashboard') }}" class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('learning_materials') }}">
+                    Learning Materials
+                </a>
+
+                <a href="{{ url_for('quizzes') }}">
+                    Quizzes
+                </a>
+
+                <a href="{{ url_for('my_progress') }}">
+                    My Progress
+                </a>
+            </nav>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Welcome, {{ session['student_name'] }}!</h1>
+                    <p>Ready to continue your learning journey?</p>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-card">
+                <h2>Welcome to Smart Learning System</h2>
+                <p>
+                    Learn smarter, identify your knowledge gaps,
+                    and improve your skills with personalized learning.
+                </p>
+            </section>
+
+            <!-- Learning Activities -->
+            <h2 class="section-title">Your Learning Activities</h2>
+
+            <div class="activity-grid">
+
+                <a href="{{ url_for('learning_materials') }}"
+                   class="activity-card">
+
+                    <div class="card-icon">📚</div>
+                    <h3>Learning Materials</h3>
+                    <p>Explore study materials and learn new concepts.</p>
+                    <span>Explore Learning →</span>
+
+                </a>
+
+                <a href="{{ url_for('quizzes') }}"
+                   class="activity-card">
+
+                    <div class="card-icon">📝</div>
+                    <h3>Take Quizzes</h3>
+                    <p>Test your knowledge through practice questions.</p>
+                    <span>Start Practicing →</span>
+
+                </a>
+
+                <a href="{{ url_for('my_progress') }}"
+                   class="activity-card">
+
+                    <div class="card-icon">📊</div>
+                    <h3>My Progress</h3>
+                    <p>Monitor your learning activities and improvement.</p>
+                    <span>View Progress →</span>
+
+                </a>
+
+            </div>
+
+            <!-- Bottom Section -->
+            <section class="progress-section">
+
+                <h2>Your Learning Journey</h2>
+
+                <p>
+                    Your personalized learning journey starts here.
+                    Complete quizzes and learning activities to track
+                    your progress.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

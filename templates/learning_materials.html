@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Materials | SmartLearn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SmartLearn</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <a href="{{ url_for('learning_materials') }}" class="active">
+                Learning Materials
+            </a>
+
+            <a href="{{ url_for('quizzes') }}">Quizzes</a>
+            <a href="#">My Progress</a>
+            <a href="#">Performance Analysis</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Learning Materials 📚</h1>
+                <p>Explore study resources and improve your knowledge.</p>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+            <h2>Your Learning Space</h2>
+            <p>Choose a study material to start learning.</p>
+        </section>
+
+        <h2 class="section-title">Available Study Materials</h2>
+
+        <!-- Study Material Cards -->
+        <div class="activity-grid">
+
+            {% if materials %}
+
+                {% for material in materials %}
+
+                <a href="{{ url_for('material_detail', material_id=material['id']) }}"
+                   class="activity-card"
+                   style="display:block; text-decoration:none; color:inherit;">
+
+                    <div class="card-icon">📖</div>
+
+                    <h3>{{ material['title'] }}</h3>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ material['subject'] }}
+                    </p>
+
+                    <p>
+                        <strong>Topic:</strong>
+                        {{ material['topic'] }}
+                    </p>
+
+                    <!-- Short Description -->
+                    <p class="material-description">
+                        Complete study notes with detailed explanations,
+                        important concepts, examples and practice programs.
+                    </p>
+
+                    <!-- Read Notes Link -->
+                    <span class="read-notes">
+                        Read Notes →
+                    </span>
+
+                </a>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="activity-card">
+                    <h3>No Materials Available Yet</h3>
+                    <p>Study materials will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

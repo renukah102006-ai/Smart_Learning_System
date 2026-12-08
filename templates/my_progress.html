@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Progress | SmartLearn</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .graph-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .graph-card canvas {
+            max-height: 300px;
+        }
+
+        @media (max-width: 700px) {
+            .graph-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-container {
+            padding: 30px;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .progress-table th,
+        .progress-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .good {
+            color: green;
+            font-weight: bold;
+        }
+
+        .gap {
+            color: red;
+            font-weight: bold;
+        }
+
+        .practice {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .misconception-item {
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .affected-question {
+            background: #f7f7f7;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .wrong-answer {
+            color: red;
+        }
+
+        .correct-answer {
+            color: green;
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+<div class="progress-container">
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h1>My Learning Progress</h1>
+
+    <!-- PERFORMANCE GRAPHS -->
+
+    <div class="graph-grid">
+
+        <div class="graph-card">
+            <h2>Overall Performance</h2>
+            <canvas id="overallChart"></canvas>
+        </div>
+
+        <div class="graph-card">
+            <h2>Topic-wise Accuracy</h2>
+            <canvas id="topicChart"></canvas>
+        </div>
+
+        <div class="graph-card">
+            <h2>Learning Progress</h2>
+            <canvas id="progressChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- OVERALL PERFORMANCE -->
+
+    <div class="progress-card">
+
+        <h3>Overall Performance</h3>
+
+        <h1>{{ overall_accuracy }}%</h1>
+
+        <p>Total Quiz Attempts: {{ total_attempts }}</p>
+
+        <p>Total Correct Answers: {{ total_correct }}</p>
+
+        <p>Total Questions Attempted: {{ total_questions }}</p>
+
+    </div>
+
+    <!-- TOPIC-WISE PERFORMANCE -->
+
+    <div class="progress-card">
+
+        <h2>Topic-wise Performance</h2>
+
+        {% if topics %}
+
+        <table class="progress-table">
+
+            <tr>
+                <th>Subject</th>
+                <th>Topic</th>
+                <th>Accuracy</th>
+                <th>Correct</th>
+                <th>Status</th>
+                <th>Repeated Errors</th>
+            </tr>
+
+            {% for topic in topics %}
+
+            <tr>
+
+                <td>{{ topic.subject }}</td>
+                <td>{{ topic.topic }}</td>
+                <td>{{ topic.accuracy }}%</td>
+                <td>{{ topic.correct }}/{{ topic.total }}</td>
+
+                <td>
+
+                    {% if topic.status == "Knowledge Gap" %}
+
+                        <span class="gap">Knowledge Gap</span>
+
+                    {% elif topic.status == "Needs Practice" %}
+
+                        <span class="practice">Needs Practice</span>
+
+                    {% else %}
+
+                        <span class="good">Good Understanding</span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if topic.repeated_mistakes %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No quiz attempts available yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- TOPICS RECOMMENDED FOR IMPROVEMENT -->
+
+    <div class="progress-card">
+
+        <h2>Topics Recommended for Improvement</h2>
+
+        {% if recommendations %}
+
+            {% for item in recommendations %}
+
+                <p>
+                    <strong>{{ item.topic }}</strong>
+                    – {{ item.accuracy }}% accuracy
+                </p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Great! No weak topics identified.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- REPEATED MISCONCEPTIONS AND LEARNING GAPS -->
+
+    <div class="progress-card">
+
+        <h2>Repeated Misconceptions and Learning Gaps</h2>
+
+        {% set found_misconceptions = namespace(value=false) %}
+
+        {% for subject, items in misconception_results.items() %}
+
+            {% if items %}
+
+                {% set found_misconceptions.value = true %}
+
+                <h3>{{ subject }}</h3>
+
+                {% for item in items %}
+
+                    <div class="misconception-item">
+
+                        {% if item.detection_type == "same_concept" %}
+
+                            <h3>
+                                Repeated Misconception: {{ item.concept }}
+                            </h3>
+
+                            <p>
+                                <strong>Detection Type:</strong>
+                                Repeated errors in the same concept
+                            </p>
+
+                        {% elif item.detection_type == "related_topic" %}
+
+                            <h3>
+                                Related Topic Learning Gap: {{ item.topic }}
+                            </h3>
+
+                            <p>
+                                <strong>Detection Type:</strong>
+                                Errors across related concepts in this topic
+                            </p>
+
+                            {% if item.related_concepts %}
+
+                                <p>
+                                    <strong>Related Concepts:</strong>
+                                    {{ item.related_concepts | join(", ") }}
+                                </p>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <h3>{{ item.concept }}</h3>
+
+                        {% endif %}
+
+                        <p>
+                            <strong>Topic:</strong>
+                            {{ item.topic }}
+                        </p>
+
+                        <p>
+                            <strong>Incorrect Responses:</strong>
+                            {{ item.repeated_errors }}
+                        </p>
+
+                        <p>
+                            <strong>Different Questions Affected:</strong>
+                            {{ item.question_count }}
+                        </p>
+
+                        <p>
+                            <strong>Repeated Attempts:</strong>
+                            {{ item.repeated_attempts }}
+                        </p>
+
+                        <h4>Affected Questions</h4>
+
+                        {% for question in item.affected_questions %}
+
+                            <div class="affected-question">
+
+                                <p>
+                                    <strong>Question {{ loop.index }}:</strong>
+                                    {{ question.question }}
+                                </p>
+
+                                <p class="wrong-answer">
+                                    <strong>Selected Wrong Answer:</strong>
+                                    {{ question.selected_option }}
+                                    ({{ question.selected_answer }})
+                                </p>
+
+                                <p class="correct-answer">
+                                    <strong>Correct Answer:</strong>
+                                    {{ question.correct_option }}
+                                    ({{ question.correct_answer }})
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                        <p>
+                            <strong>Personalized Recommendation:</strong>
+                            {{ item.recommendation }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if not found_misconceptions.value %}
+
+            <p>
+                No repeated misconceptions or related-topic learning gaps
+                detected yet. Continue attempting quizzes to build a more
+                reliable learning analysis.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RECOMMENDED STUDY MATERIALS -->
+
+    <div class="progress-card">
+
+        <h2>📚 Recommended Study Materials</h2>
+
+        {% if recommended_materials %}
+
+            {% for material in recommended_materials %}
+
+                <div style="padding: 15px; border-bottom: 1px solid #ddd;">
+
+                    <h3>{{ material.title }}</h3>
+
+                    <p>Subject: {{ material.subject }}</p>
+
+                    <p>Weak Topic: {{ material.topic }}</p>
+
+                    <a href="{{ url_for('material_detail', material_id=material.id) }}">
+                        Study This Topic →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No matching study materials found for your weak topics yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<!-- GRAPH JAVASCRIPT -->
+
+<script>
+
+    // ==========================================
+    // 1. OVERALL PERFORMANCE
+    // ==========================================
+
+    const correctAnswers =
+        {{ total_correct | default(0) | tojson }};
+
+    const totalQuestions =
+        {{ total_questions | default(0) | tojson }};
+
+    const incorrectAnswers =
+        Math.max(0, totalQuestions - correctAnswers);
+
+    new Chart(document.getElementById("overallChart"), {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Correct Answers",
+                "Incorrect Answers"
+            ],
+
+            datasets: [{
+
+                data: [
+                    correctAnswers,
+                    incorrectAnswers
+                ],
+
+                backgroundColor: [
+                    "#16a34a",
+                    "#ef4444"
+                ],
+
+                borderWidth: 2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: true,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 2. TOPIC-WISE ACCURACY
+    // ==========================================
+
+    // topics is a list of normal Python dictionaries,
+    // so it can safely be converted to JSON.
+
+    const topicData = {{ topics | tojson }};
+
+    const topicLabels = topicData.map(
+
+        item => item.subject + " - " + item.topic
+
+    );
+
+    const topicAccuracy = topicData.map(
+
+        item => Number(item.accuracy)
+
+    );
+
+    new Chart(document.getElementById("topicChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: topicLabels,
+
+            datasets: [{
+
+                label: "Accuracy (%)",
+
+                data: topicAccuracy,
+
+                backgroundColor: "#3b82f6",
+
+                borderRadius: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: true,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+                    max: 100,
+
+                    ticks: {
+
+                        callback: value => value + "%"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // ==========================================
+    // 3. LEARNING PROGRESS
+    // ==========================================
+
+    // IMPORTANT:
+    // Do not use attempt_history | tojson directly.
+    // SQLite Row objects are not JSON serializable.
+    // Extract only the accuracy values using Jinja.
+
+    const attemptAccuracy = {{
+        attempt_history
+        | map(attribute='accuracy')
+        | list
+        | tojson
+    }};
+
+    const attemptLabels = attemptAccuracy.map(
+
+        (value, index) => "Attempt " + (index + 1)
+
+    );
+
+    new Chart(document.getElementById("progressChart"), {
+
+        type: "line",
+
+        data: {
+
+            labels: attemptLabels,
+
+            datasets: [{
+
+                label: "Quiz Accuracy (%)",
+
+                data: attemptAccuracy,
+
+                borderColor: "#8b5cf6",
+
+                backgroundColor: "rgba(139, 92, 246, 0.15)",
+
+                fill: true,
+
+                tension: 0.3,
+
+                pointRadius: 5,
+
+                pointHoverRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: true,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+                    max: 100,
+
+                    ticks: {
+
+                        callback: value => value + "%"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

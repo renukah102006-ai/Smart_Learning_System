@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results | SmartLearn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SmartLearn</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('learning_materials') }}">Learning Materials</a>
+            <a href="{{ url_for('quizzes') }}" class="active">Quizzes</a>
+            <a href="#">My Progress</a>
+            <a href="#">Performance Analysis</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Quiz Results 🏆</h1>
+                <p>{{ subject }} Quiz Performance</p>
+            </div>
+        </header>
+
+        <!-- Score Card -->
+        <section class="welcome-card">
+
+            <h2>Quiz Completed! 🎉</h2>
+
+            <h1>{{ score }} / {{ total }}</h1>
+
+            <p>
+                You answered {{ score }} questions correctly
+                out of {{ total }} questions.
+            </p>
+
+            {% if total > 0 %}
+
+                <h3>
+                    Accuracy: {{ "%.1f"|format((score / total) * 100) }}%
+                </h3>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Answer Review -->
+        <h2 class="section-title">Answer Review</h2>
+
+        {% for result in results %}
+
+        <div class="activity-card">
+
+            <h3>
+                Question {{ loop.index }}:
+                {{ result.question }}
+            </h3>
+
+            {% if result.is_correct %}
+
+                <p style="color:green;">
+                    ✓ Correct Answer
+                </p>
+
+            {% else %}
+
+                <p style="color:red;">
+                    ✗ Incorrect Answer
+                </p>
+
+            {% endif %}
+
+            <p>
+                Your Answer:
+                {{ result.selected_answer or "Not Answered" }}
+            </p>
+
+            <p>
+                Correct Answer:
+                {{ result.correct_answer }}
+            </p>
+
+            {% if result.explanation %}
+
+                <p>
+                    <strong>Explanation:</strong>
+                    {{ result.explanation }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        <a href="{{ url_for('quizzes') }}"
+           class="read-notes"
+           style="display:inline-block; margin-top:20px;">
+            Try Another Quiz →
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

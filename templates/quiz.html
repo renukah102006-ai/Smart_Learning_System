@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ subject }} Quiz | SmartLearn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>SmartLearn</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('learning_materials') }}">Learning Materials</a>
+            <a href="{{ url_for('quizzes') }}" class="active">Quizzes</a>
+            <a href="#">My Progress</a>
+            <a href="#">Performance Analysis</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>{{ subject }} Quiz 📝</h1>
+                <p>Test your understanding of {{ subject }}.</p>
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <h2>All the Best! 🎯</h2>
+            <p>Read each question carefully and select the correct answer.</p>
+        </section>
+
+        <form action="{{ url_for('submit_quiz') }}" method="POST">
+
+            <input type="hidden" name="subject" value="{{ subject }}">
+
+            {% for question in questions %}
+
+            <div class="activity-card quiz-question">
+
+                <h3>
+                    Question {{ loop.index }}:
+                    {{ question['question'] }}
+                </h3>
+
+                <label>
+                    <input type="radio"
+                           name="answer_{{ question['id'] }}"
+                           value="A"
+                           required>
+                    {{ question['option_a'] }}
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio"
+                           name="answer_{{ question['id'] }}"
+                           value="B">
+                    {{ question['option_b'] }}
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio"
+                           name="answer_{{ question['id'] }}"
+                           value="C">
+                    {{ question['option_c'] }}
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio"
+                           name="answer_{{ question['id'] }}"
+                           value="D">
+                    {{ question['option_d'] }}
+                </label>
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="read-notes">
+                Submit Quiz
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>

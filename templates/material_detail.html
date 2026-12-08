@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ material['title'] }} | SmartLearn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SmartLearn</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <a href="{{ url_for('learning_materials') }}" class="active">
+                Learning Materials
+            </a>
+
+            <a href="{{ url_for('quizzes') }}">Quizzes</a>
+            <a href="#">My Progress</a>
+            <a href="#">Performance Analysis</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <h1>{{ material['title'] }}</h1>
+                <p>
+                    {{ material['subject'] }} |
+                    {{ material['topic'] }}
+                </p>
+            </div>
+        </header>
+
+        <!-- Back Link -->
+        <a href="{{ url_for('learning_materials') }}"
+           class="back-link">
+            ← Back to Learning Materials
+        </a>
+
+        <!-- Textbook Content -->
+        <section class="textbook-container">
+
+            <div class="textbook-header">
+                <span class="card-icon">📚</span>
+                <h2>{{ material['title'] }}</h2>
+
+                <p>
+                    Subject: {{ material['subject'] }}
+                </p>
+
+                <p>
+                    Topic: {{ material['topic'] }}
+                </p>
+            </div>
+
+            <div class="textbook-content">
+                {{ material['content'] }}
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

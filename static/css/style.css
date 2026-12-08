@@ -1,0 +1,315 @@
+
+/* DASHBOARD DESIGN */
+
+.dashboard-page {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fc;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #3949ab, #764ba2);
+    padding: 30px 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar .logout {
+    margin-top: auto;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    min-width: 0;
+}
+
+.dashboard-header h1 {
+    color: #303f9f;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #777;
+}
+
+/* Welcome Card */
+
+.welcome-card {
+    background: linear-gradient(120deg, #536dfe, #9575cd);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.welcome-card p {
+    line-height: 1.6;
+}
+
+/* Activity Cards */
+
+.section-title {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.activity-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 35px;
+}
+
+.activity-card h3 {
+    color: #3949ab;
+}
+
+.activity-card p {
+    color: #777;
+    line-height: 1.5;
+}
+
+.activity-card span {
+    color: #536dfe;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Progress Section */
+
+.progress-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.progress-section h2 {
+    color: #3949ab;
+}
+
+.progress-section p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================= */
+/* LOGIN PAGE DESIGN */
+/* ============================= */
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #3949ab, #9575cd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.login-container h1 {
+    color: #3949ab;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.login-container .subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.login-container h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container label {
+    color: #444;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.login-container input {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #536dfe;
+    box-shadow: 0 0 5px rgba(83, 109, 254, 0.3);
+}
+
+.login-container button {
+    padding: 14px;
+    background: linear-gradient(120deg, #3949ab, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.login-container .register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+}
+
+.login-container .register-text a {
+    color: #536dfe;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-container .register-text a:hover {
+    text-decoration: underline;
+}
+
+/* Individual Study Material Page */
+
+.back-link {
+    display: inline-block;
+    margin: 20px 0;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.textbook-container {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.textbook-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.textbook-header h2 {
+    color: #1e293b;
+    margin: 12px 0;
+}
+
+.textbook-header p {
+    color: #64748b;
+    margin: 6px 0;
+}
+
+.textbook-content {
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .textbook-container {
+        padding: 20px;
+    }
+}
+

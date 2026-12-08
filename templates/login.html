@@ -1,0 +1,41 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login | Smart Learning System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <h1>Smart Learning System</h1>
+        <p class="subtitle">Welcome back! Continue your learning journey.</p>
+
+        <h2>Student Login</h2>
+
+        <form method="POST" action="/login">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="register-text">
+            New student? <a href="/register">Register here</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
